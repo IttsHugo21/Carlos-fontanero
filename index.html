@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Fontanero | Servicios de Fontanería en Zaragoza</title>
+    
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para los iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        plumber: {
+                            light: '#e0f2fe',
+                            DEFAULT: '#0284c7',
+                            dark: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados adicionales */
+        html { scroll-behavior: smooth; }
+        .page-section { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .page-section.active { display: block; opacity: 1; }
+        
+        /* Ocultar scrollbar en el body cuando el modal está abierto (opcional) */
+        body.modal-open { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <i class="fa-solid fa-droplet text-plumber text-3xl mr-2"></i>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900">Carlos <span class="text-plumber">Fontanero</span></span>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="navigateTo('home', 'servicios')" class="text-slate-600 hover:text-plumber font-medium transition">Servicios</a>
+                    <a href="#" onclick="navigateTo('home', 'sobre-mi')" class="text-slate-600 hover:text-plumber font-medium transition">Sobre Mí</a>
+                    <a href="#" onclick="navigateTo('home', 'contacto')" class="text-slate-600 hover:text-plumber font-medium transition">Contacto</a>
+                    <a href="tel:+34600000000" class="bg-plumber hover:bg-plumber-dark text-white px-5 py-2.5 rounded-lg font-semibold transition flex items-center shadow-sm">
+                        <i class="fa-solid fa-phone mr-2"></i> 600 000 000
+                    </a>
+                </div>
+
+                <!-- Menú Mobile Botón -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Mobile Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="navigateTo('home', 'servicios'); toggleMobileMenu();" class="block px-3 py-2 text-base font-medium text-slate-700 hover:text-plumber hover:bg-slate-50">Servicios</a>
+                <a href="#" onclick="navigateTo('home', 'sobre-mi'); toggleMobileMenu();" class="block px-3 py-2 text-base font-medium text-slate-700 hover:text-plumber hover:bg-slate-50">Sobre Mí</a>
+                <a href="#" onclick="navigateTo('home', 'contacto'); toggleMobileMenu();" class="block px-3 py-2 text-base font-medium text-slate-700 hover:text-plumber hover:bg-slate-50">Contacto</a>
+                <a href="tel:+34600000000" class="block px-3 py-2 text-base font-medium text-plumber font-bold">Llamar: 600 000 000</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL DE "PÁGINAS" -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- PÁGINA DE INICIO (HOME) -->
+        <!-- ========================================== -->
+        <div id="page-home" class="page-section active">
+            
+            <!-- Hero Section -->
+            <section class="relative bg-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Herramientas de fontanería" class="w-full h-full object-cover opacity-30">
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col items-center text-center">
+                    <span class="bg-plumber text-white text-sm font-bold tracking-wider uppercase px-3 py-1 rounded-full mb-6">Disponibilidad 24/7 en Zaragoza</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">Soluciones rápidas a tus <br class="hidden md:block">problemas de fontanería</h1>
+                    <p class="text-xl text-slate-300 max-w-2xl mb-10">Soy Carlos, tu fontanero de confianza. Más de 15 años de experiencia garantizando reparaciones limpias, rápidas y al mejor precio.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" onclick="navigateTo('home', 'contacto')" class="bg-plumber hover:bg-plumber-dark text-white px-8 py-4 rounded-lg font-bold text-lg transition shadow-lg">Solicitar Presupuesto</a>
+                        <a href="tel:+34600000000" class="bg-white hover:bg-slate-100 text-slate-900 px-8 py-4 rounded-lg font-bold text-lg transition shadow-lg flex items-center justify-center">
+                            <i class="fa-solid fa-phone mr-2 text-plumber"></i> Urgencias
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Servicios -->
+            <section id="servicios" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Mis Servicios</h2>
+                        <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Ofrezco una amplia gama de servicios de fontanería tanto para hogares como para empresas.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Servicio 1 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition duration-300">
+                            <div class="w-14 h-14 bg-plumber-light text-plumber rounded-xl flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Reparación de Averías</h3>
+                            <p class="text-slate-600">Fugas de agua, goteos constantes, roturas de tuberías y cualquier problema urgente que requiera atención inmediata.</p>
+                        </div>
+                        <!-- Servicio 2 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition duration-300">
+                            <div class="w-14 h-14 bg-plumber-light text-plumber rounded-xl flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-toilet"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Instalación de Sanitarios</h3>
+                            <p class="text-slate-600">Cambio de bañera por plato de ducha, instalación de inodoros, lavabos, bidés y grifería de todo tipo.</p>
+                        </div>
+                        <!-- Servicio 3 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition duration-300">
+                            <div class="w-14 h-14 bg-plumber-light text-plumber rounded-xl flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-water"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Desatascos</h3>
+                            <p class="text-slate-600">Solución a tuberías lentas o bloqueadas en fregaderos, lavabos, duchas y desagües principales con maquinaria especializada.</p>
+                        </div>
+                        <!-- Servicio 4 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition duration-300">
+                            <div class="w-14 h-14 bg-plumber-light text-plumber rounded-xl flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-fire-burner"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Calefacción y Radiadores</h3>
+                            <p class="text-slate-600">Purgado, reparación e instalación de nuevos radiadores. Mantenimiento de circuitos de calefacción.</p>
+                        </div>
+                        <!-- Servicio 5 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition duration-300">
+                            <div class="w-14 h-14 bg-plumber-light text-plumber rounded-xl flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-house-crack"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Reformas Integrales</h3>
+                            <p class="text-slate-600">Renovación completa de la red de fontanería en cocinas y baños, adaptándonos a tus planos y necesidades.</p>
+                        </div>
+                        <!-- Servicio 6 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition duration-300">
+                            <div class="w-14 h-14 bg-plumber-light text-plumber rounded-xl flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Boletines de Agua</h3>
+                            <p class="text-slate-600">Revisión de instalaciones y emisión de boletines oficiales de reconocimiento de la instalación de agua.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sobre Mí -->
+            <section id="sobre-mi" class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row items-center gap-12">
+                        <div class="lg:w-1/2">
+                            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fontanero trabajando" class="rounded-2xl shadow-xl w-full object-cover h-[500px]">
+                        </div>
+                        <div class="lg:w-1/2">
+                            <h2 class="text-3xl font-bold text-slate-900 mb-6">Hola, soy Carlos</h2>
+                            <p class="text-lg text-slate-600 mb-4">Llevo más de 15 años dedicándome a la fontanería en Zaragoza. Mi filosofía es sencilla: trato cada casa como si fuera la mía.</p>
+                            <p class="text-lg text-slate-600 mb-6">Sé lo estresante que puede ser una fuga de agua o un calentador roto. Por eso priorizo la rapidez, la transparencia en los precios (sin sorpresas en la factura final) y dejar la zona de trabajo completamente limpia.</p>
+                            
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center text-slate-700">
+                                    <i class="fa-solid fa-check-circle text-plumber mr-3 text-xl"></i> Presupuestos sin compromiso.
+                                </li>
+                                <li class="flex items-center text-slate-700">
+                                    <i class="fa-solid fa-check-circle text-plumber mr-3 text-xl"></i> Materiales de primera calidad.
+                                </li>
+                                <li class="flex items-center text-slate-700">
+                                    <i class="fa-solid fa-check-circle text-plumber mr-3 text-xl"></i> Garantía por escrito en todas las reparaciones.
+                                </li>
+                            </ul>
+                            
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Firma_ficticia.svg/300px-Firma_ficticia.svg.png" alt="Firma de Carlos" class="h-12 opacity-50">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacto -->
+            <section id="contacto" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl">
+                        <div class="grid grid-cols-1 lg:grid-cols-2">
+                            
+                            <!-- Info Contacto -->
+                            <div class="p-10 lg:p-16 text-white bg-plumber">
+                                <h3 class="text-3xl font-bold mb-6">¿Hablamos?</h3>
+                                <p class="text-plumber-light mb-10 text-lg">Cuéntame cuál es el problema y te daré una solución y presupuesto lo antes posible.</p>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 bg-white/20 p-3 rounded-lg">
+                                            <i class="fa-solid fa-phone text-xl"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm text-plumber-light uppercase tracking-wider font-semibold">Teléfono</p>
+                                            <p class="text-xl font-medium mt-1">600 000 000</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 bg-white/20 p-3 rounded-lg">
+                                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm text-plumber-light uppercase tracking-wider font-semibold">WhatsApp</p>
+                                            <p class="text-xl font-medium mt-1">600 000 000</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 bg-white/20 p-3 rounded-lg">
+                                            <i class="fa-solid fa-envelope text-xl"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm text-plumber-light uppercase tracking-wider font-semibold">Email</p>
+                                            <p class="text-xl font-medium mt-1">info@fontaneriacarlos.es</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 bg-white/20 p-3 rounded-lg">
+                                            <i class="fa-solid fa-location-dot text-xl"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm text-plumber-light uppercase tracking-wider font-semibold">Zona de actuación</p>
+                                            <p class="text-xl font-medium mt-1">Zaragoza y área metropolitana</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Formulario -->
+                            <div class="p-10 lg:p-16 bg-white">
+                                <h3 class="text-2xl font-bold text-slate-900 mb-6">Envía un mensaje</h3>
+                                <form action="#" method="POST" class="space-y-6">
+                                    <div>
+                                        <label for="nombre" class="block text-sm font-medium text-slate-700">Nombre</label>
+                                        <input type="text" id="nombre" name="nombre" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-plumber focus:ring-plumber bg-slate-50 py-3 px-4 border" required>
+                                    </div>
+                                    <div>
+                                        <label for="telefono" class="block text-sm font-medium text-slate-700">Teléfono</label>
+                                        <input type="tel" id="telefono" name="telefono" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-plumber focus:ring-plumber bg-slate-50 py-3 px-4 border" required>
+                                    </div>
+                                    <div>
+                                        <label for="mensaje" class="block text-sm font-medium text-slate-700">¿En qué puedo ayudarte?</label>
+                                        <textarea id="mensaje" name="mensaje" rows="4" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-plumber focus:ring-plumber bg-slate-50 py-3 px-4 border" required></textarea>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex items-center h-5">
+                                            <input id="privacidad" name="privacidad" type="checkbox" class="focus:ring-plumber h-4 w-4 text-plumber border-slate-300 rounded" required>
+                                        </div>
+                                        <div class="ml-3 text-sm">
+                                            <label for="privacidad" class="font-medium text-slate-700">He leído y acepto la <a href="#" onclick="navigateTo('politica-privacidad')" class="text-plumber hover:underline">Política de Privacidad</a>.</label>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="alert('¡Gracias! Este es un formulario de demostración. En la versión real, este mensaje se enviaría al correo de Carlos.')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-md transition duration-200">
+                                        Enviar Mensaje
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ========================================== -->
+
+
+        <!-- ========================================== -->
+        <!-- TEXTOS LEGALES (Páginas ocultas por defecto) -->
+        <!-- ========================================== -->
+
+        <!-- AVISO LEGAL -->
+        <div id="page-aviso-legal" class="page-section py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate">
+                <h1 class="text-3xl font-bold mb-8">Aviso Legal</h1>
+                
+                <h2 class="text-xl font-bold mt-6 mb-3">1. Datos Identificativos</h2>
+                <p>En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se reflejan a continuación los siguientes datos:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li><strong>Titular:</strong> Carlos Martínez (Nombre ficticio para demo)</li>
+                    <li><strong>Nombre comercial:</strong> Fontanería Carlos</li>
+                    <li><strong>NIF/CIF:</strong> 12345678Z</li>
+                    <li><strong>Domicilio:</strong> Calle Ficticia 123, 50001, Zaragoza, España</li>
+                    <li><strong>Teléfono:</strong> 600 000 000</li>
+                    <li><strong>Correo electrónico:</strong> info@fontaneriacarlos.es</li>
+                </ul>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">2. Usuarios</h2>
+                <p>El acceso y/o uso de este portal web atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">3. Uso del Portal</h2>
+                <p>La página web proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a Fontanería Carlos o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">4. Propiedad Intelectual e Industrial</h2>
+                <p>Fontanería Carlos por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, etc.). Todos los derechos reservados.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">5. Exclusión de Garantías y Responsabilidad</h2>
+                <p>Fontanería Carlos no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+            </div>
+        </div>
+
+        <!-- POLÍTICA DE PRIVACIDAD -->
+        <div id="page-politica-privacidad" class="page-section py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate">
+                <h1 class="text-3xl font-bold mb-8">Política de Privacidad</h1>
+                
+                <p>En Fontanería Carlos nos preocupamos por la privacidad y transparencia. A continuación, te detallamos cómo tratamos tus datos personales de acuerdo con el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">1. Responsable del Tratamiento</h2>
+                <p>El responsable del tratamiento de los datos recabados a través de este sitio web es Fontanería Carlos, con domicilio en Calle Ficticia 123, 50001, Zaragoza, y correo electrónico: info@fontaneriacarlos.es.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">2. Finalidad del Tratamiento</h2>
+                <p>Los datos personales que nos facilites a través de los formularios de contacto serán utilizados exclusivamente para las siguientes finalidades:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li>Atender a tus consultas, dudas o solicitudes de presupuesto.</li>
+                    <li>Gestionar la prestación de los servicios de fontanería solicitados.</li>
+                    <li>Mantenimiento de la relación comercial.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">3. Legitimación</h2>
+                <p>La base legal para el tratamiento de tus datos es el consentimiento expreso que prestas al marcar la casilla de aceptación y enviar el formulario de contacto, así como la necesidad del tratamiento para la ejecución de un contrato de prestación de servicios o para la aplicación de medidas precontractuales (presupuestos).</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">4. Conservación de los Datos</h2>
+                <p>Los datos proporcionados se conservarán mientras se mantenga la relación comercial o durante los años necesarios para cumplir con las obligaciones legales y fiscales.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">5. Destinatarios</h2>
+                <p>Tus datos no se cederán a terceros, salvo obligación legal. No obstante, para la correcta prestación de los servicios, ciertos datos podrán ser compartidos con proveedores de servicios (ej. gestoría, hosting), siempre bajo estrictos acuerdos de confidencialidad.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">6. Derechos de los Usuarios (Derechos ARCO+)</h2>
+                <p>Tienes derecho a obtener confirmación sobre si en Fontanería Carlos estamos tratando tus datos personales. Asimismo, tienes derecho a:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li>Acceder a tus datos personales.</li>
+                    <li>Solicitar la rectificación de los datos inexactos.</li>
+                    <li>Solicitar su supresión cuando, entre otros motivos, los datos ya no sean necesarios para los fines que fueron recogidos.</li>
+                    <li>Solicitar la limitación de su tratamiento.</li>
+                    <li>Oponerte al tratamiento.</li>
+                    <li>Solicitar la portabilidad de tus datos.</li>
+                </ul>
+                <p>Puedes ejercer estos derechos enviando un correo a info@fontaneriacarlos.es acompañando copia de un documento identificativo.</p>
+            </div>
+        </div>
+
+        <!-- POLÍTICA DE COOKIES -->
+        <div id="page-politica-cookies" class="page-section py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate">
+                <h1 class="text-3xl font-bold mb-8">Política de Cookies</h1>
+                
+                <h2 class="text-xl font-bold mt-6 mb-3">1. ¿Qué son las cookies?</h2>
+                <p>Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">2. ¿Qué tipos de cookies utiliza esta página web?</h2>
+                <ul class="list-disc pl-6 mb-4">
+                    <li><strong>Cookies técnicas:</strong> Son aquellas que permiten al usuario la navegación a través de la página web y la utilización de las diferentes opciones o servicios que en ella existen, como, por ejemplo, controlar el tráfico y la comunicación de datos, identificar la sesión o acceder a partes de acceso restringido. <em>(Estas son esenciales y no requieren consentimiento).</em></li>
+                    <li><strong>Cookies de análisis:</strong> Son aquellas que, bien tratadas por nosotros o por terceros (ej. Google Analytics), nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">3. Revocación y eliminación de cookies</h2>
+                <p>Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador instalado en tu ordenador. A continuación te indicamos los enlaces para gestionar cookies en los navegadores más relevantes:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li><strong>Google Chrome:</strong> Configuración -> Privacidad y seguridad -> Cookies y otros datos de sitios.</li>
+                    <li><strong>Mozilla Firefox:</strong> Opciones -> Privacidad y Seguridad -> Cookies y datos del sitio.</li>
+                    <li><strong>Safari:</strong> Preferencias -> Privacidad -> Bloquear todas las cookies.</li>
+                    <li><strong>Microsoft Edge:</strong> Configuración -> Cookies y permisos del sitio.</li>
+                </ul>
+                <p>Además, puedes volver a abrir el panel de configuración de cookies de esta web haciendo clic aquí: <button onclick="resetCookies()" class="text-plumber underline cursor-pointer bg-transparent border-none p-0">Configurar Cookies</button>.</p>
+
+                <h2 class="text-xl font-bold mt-6 mb-3">4. Actualización de la Política</h2>
+                <p>Es posible que actualicemos la Política de Cookies de nuestra página web, por ello le recomendamos revisar esta política cada vez que acceda a nuestro sitio web con el objetivo de estar adecuadamente informado.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-auto border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex items-center text-white mb-4">
+                        <i class="fa-solid fa-droplet text-plumber text-2xl mr-2"></i>
+                        <span class="font-bold text-xl tracking-tight">Carlos Fontanero</span>
+                    </div>
+                    <p class="text-sm">Tu fontanero de confianza en Zaragoza. Servicio rápido, limpio y garantizado para particulares y empresas.</p>
+                </div>
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Enlaces Legales</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigateTo('aviso-legal')" class="hover:text-white transition">Aviso Legal</a></li>
+                        <li><a href="#" onclick="navigateTo('politica-privacidad')" class="hover:text-white transition">Política de Privacidad</a></li>
+                        <li><a href="#" onclick="navigateTo('politica-cookies')" class="hover:text-white transition">Política de Cookies</a></li>
+                    </ul>
+                </div>
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Horario</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Lunes a Viernes: 08:00 - 20:00</li>
+                        <li>Sábados: 09:00 - 14:00</li>
+                        <li><strong>Urgencias 24h: 600 000 000</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 Fontanería Carlos. Todos los derechos reservados.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRIMERA CAPA: BANNER DE COOKIES -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-700 p-4 md:p-6 z-50 transform translate-y-full transition-transform duration-500 flex flex-col md:flex-row items-center justify-between gap-4 shadow-2xl">
+        <div class="text-slate-300 text-sm md:text-base md:flex-1">
+            <p class="mb-2 font-bold text-white"><i class="fa-solid fa-cookie-bite text-plumber mr-2"></i> Utilizamos cookies</p>
+            Utilizamos cookies propias y de terceros para fines analíticos y para mostrarte publicidad personalizada en base a un perfil elaborado a partir de tus hábitos de navegación. Puedes aceptar todas las cookies pulsando el botón "Aceptar todas", rechazarlas en "Rechazar" o configurarlas. 
+            <a href="#" onclick="navigateTo('politica-cookies')" class="text-plumber hover:text-white underline ml-1">Más información</a>.
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+            <button onclick="acceptCookies()" class="bg-plumber hover:bg-plumber-dark text-white px-5 py-2.5 rounded text-sm font-semibold transition">
+                Aceptar todas
+            </button>
+            <button onclick="rejectCookies()" class="bg-transparent border border-slate-500 hover:bg-slate-800 text-white px-5 py-2.5 rounded text-sm font-semibold transition">
+                Rechazar
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts de Lógica (Navegación Single-Page y Cookies) -->
+    <script>
+        // --- SISTEMA DE NAVEGACIÓN ---
+        function navigateTo(pageId, sectionId = null) {
+            // 1. Ocultar todas las páginas
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Mostrar la página seleccionada
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // 3. Manejo del scroll
+            if (sectionId && pageId === 'home') {
+                // Si vamos a la home y a una sección específica
+                setTimeout(() => {
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        const navHeight = document.querySelector('nav').offsetHeight;
+                        const targetPosition = section.getBoundingClientRect().top + window.scrollY - navHeight;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
+                }, 50); // Pequeño delay para asegurar que la página es visible
+            } else {
+                // Scroll arriba del todo si cambiamos de "página" legal
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // --- MENÚ MÓVIL ---
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            menu.classList.toggle('hidden');
+        }
+
+        // --- SISTEMA DE COOKIES ---
+        const cookieBanner = document.getElementById('cookie-banner');
+        
+        function checkCookies() {
+            const cookieStatus = localStorage.getItem('cookiesAccepted');
+            if (!cookieStatus) {
+                // Mostrar con animación
+                setTimeout(() => {
+                    cookieBanner.classList.remove('translate-y-full');
+                }, 1000); // Aparece un segundo después de cargar
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            hideCookieBanner();
+            // Aquí iría la lógica para cargar Google Analytics u otros scripts
+            console.log("Cookies analíticas aceptadas");
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('cookiesAccepted', 'false');
+            hideCookieBanner();
+            console.log("Cookies analíticas rechazadas");
+        }
+
+        function hideCookieBanner() {
+            cookieBanner.classList.add('translate-y-full');
+        }
+
+        function resetCookies() {
+            localStorage.removeItem('cookiesAccepted');
+            cookieBanner.classList.remove('translate-y-full');
+            // Si estuviéramos en la página de políticas, hacer scroll arriba o mostrar feedback
+            alert("Preferencias de cookies borradas. El aviso volverá a aparecer.");
+        }
+
+        // Inicializar comprobación de cookies al cargar
+        window.onload = checkCookies;
+    </script>
+</body>
+</html>
